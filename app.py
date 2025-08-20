@@ -31,7 +31,7 @@ NUM_LAYERS = 4
 NUM_HEADS = 8
 DROPOUT = 0.2
 
-# ---------- Model defs copied from your training code ----------
+
 class PositionalEncoding(nn.Module):
     def __init__(self, d_model, dropout=0.1, max_len=5000):
         super().__init__()
@@ -74,7 +74,9 @@ class EmissionPredictor(nn.Module):
         x = x.mean(dim=1)                     # pool over seq_len
         return self.decoder(x)                # [batch, output_size]
 
-# ---------- Recreate model & load state dict ----------
+
+
+
 model = EmissionPredictor(
     INPUT_SIZE, HIDDEN_SIZE, NUM_LAYERS, OUTPUT_SIZE, NUM_HEADS, DROPOUT
 ).to(device)
@@ -82,7 +84,7 @@ state = torch.load(MODEL_PATH, map_location=device)
 model.load_state_dict(state)   # keys now match
 model.eval()
 
-# ---------- Inference helper ----------
+
 def predict_next_7_days(df_input: pd.DataFrame) -> pd.DataFrame:
     """
     df_input: DataFrame containing at least the last 30 rows of the required 'features' columns.
@@ -129,7 +131,9 @@ def build_future_index(n=7):
 
 
 
-# ---------- Streamlit UI ----------
+
+
+# Streamlit  
 st.title("🌫️ AQI 7-Day Forecast (Transformer)")
 st.write("Upload at least the **last 30 rows** with the required feature columns to get a 7-day forecast.")
 
@@ -175,7 +179,6 @@ if file is not None:
                     data=preds_df.set_index("Horizon")[[col]]
                 )
 
-            # Optional: download button
             st.download_button(
                 "Download predictions as CSV",
                 data=preds_df.to_csv(index=False).encode("utf-8"),
